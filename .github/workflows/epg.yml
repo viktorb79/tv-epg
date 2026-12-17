@@ -20,14 +20,26 @@ jobs:
         run: |
           python3 - <<'PY'
           import gzip
+          import json
+          import time
           import urllib.request
           import xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
 
           SOURCES = [
               "https://epgshare01.online/epgshare01/epg_ripper_SK1.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz",
           ]
+          # Channels that epgshare01 does not carry, taken from the Antik
+          # webtv.sk API: xmltv id -> (webtv channel id, display name)
+          WEBTV_CHANNELS = {
+              "TV8.sk": ("tv_8", "TV8"),
+              "MarkizaPlus1.sk": ("markiza_plus_jedna", "Markiza +1"),
+              "UpNetwork.cz": ("up_network", "Up Network - Kanal 1"),
+          }
+          WEBTV_URL = "https://api.webtv.sk/epg/channel"
+          WEBTV_DAYS = (-1, 0, 1, 2)
           CHANNELS_FILE = "channels.txt"
           OUTPUT_FILE = "epg.xml.gz"
 
@@ -73,6 +85,93 @@ jobs:
                       continue
                   seen_programmes.add(key)
                   root.append(programme)
+
+          def xmltv_time(value):
+              return datetime.fromisoformat(value).strftime("%Y%m%d%H%M%S %z")
+
+          def clean(text):
+              if not text:
+                  return ""
+              return "".join(
+                  ch for ch in str(text) if ch >= " " or ch in "\t\n\r"
+              )
+
+          def fetch_webtv(payload):
+              data = json.dumps(payload).encode("utf-8")
+              for attempt in range(3):
+                  try:
+                      request = urllib.request.Request(
+                          WEBTV_URL,
+                          data=data,
+                          headers={
+                              "Content-Type": "application/json",
+                              "User-Agent": "Mozilla/5.0",
+                          },
+                          method="POST",
+                      )
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          return json.loads(response.read().decode("utf-8"))
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2)
+
+          today = datetime.now(timezone.utc).date()
+          for channel_id, (webtv_id, display_name) in WEBTV_CHANNELS.items():
+              if channel_id not in allowed:
+                  continue
+              if channel_id not in seen_channels:
+                  seen_channels.add(channel_id)
+                  channel = ET.SubElement(root, "channel", {"id": channel_id})
+                  ET.SubElement(channel, "display-name").text = display_name
+              for offset in WEBTV_DAYS:
+                  day = today + timedelta(days=offset)
+                  payload = {
+                      "channel_id": webtv_id,
+                      "date": day.isoformat() + "T00:00:00.000Z",
+                  }
+                  data = fetch_webtv(payload)
+                  for item in data.get("content") or []:
+                      start = item.get("Start")
+                      stop = item.get("Stop")
+                      if not start or not stop:
+                          continue
+                      start_xmltv = xmltv_time(start)
+                      stop_xmltv = xmltv_time(stop)
+                      key = (channel_id, start_xmltv, stop_xmltv)
+                      if key in seen_programmes:
+                          continue
+                      seen_programmes.add(key)
+                      programme = ET.SubElement(
+                          root,
+                          "programme",
+                          {
+                              "start": start_xmltv,
+                              "stop": stop_xmltv,
+                              "channel": channel_id,
+                          },
+                      )
+                      title = clean(item.get("Title")).strip()
+                      if title:
+                          ET.SubElement(
+                              programme, "title", {"lang": "sk"}
+                          ).text = title
+                      subtitle = clean(item.get("Subtitle")).strip()
+                      if subtitle:
+                          ET.SubElement(
+                              programme, "sub-title", {"lang": "sk"}
+                          ).text = subtitle
+                      description = clean(item.get("Description")).strip()
+                      if description:
+                          ET.SubElement(
+                              programme, "desc", {"lang": "sk"}
+                          ).text = description
+                      for genre in item.get("Genres") or []:
+                          genre = clean(genre).strip()
+                          if genre:
+                              ET.SubElement(
+                                  programme, "category", {"lang": "sk"}
+                              ).text = genre
 
           if not seen_channels:
               raise SystemExit(
