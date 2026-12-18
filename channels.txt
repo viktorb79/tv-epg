@@ -210,3 +210,8 @@ UpNetwork.cz
 Prima.KRIMI.SK.cz
 Filmbox.Extra.HD.sk
 Filmbox.HD.sk
+JOJ.HD.sk
+Plus.HD.sk
+JOJ.ŠPORT.HD.sk
+JOJ.KRIMI.cz
+JOJ.Šport.2.cz
