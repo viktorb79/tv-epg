@@ -26,7 +26,6 @@ CANAL+.Sport.HD.sk
 CNN.Prima.News.cz
 Canal+.Action.cz
 Canal+.Sport.2.cz
-Canal+.Sport.3.cz
 Cartoon.Network.cz
 Cartoonito.cz
 DVTV.Extra.cz
@@ -139,7 +138,6 @@ Sport1.cz
 Sport1.hu
 Sport2.cz
 Sport2.hu
-Sporty.TV.cz
 Spíler1.TV.hu
 Spíler2.TV.hu
 Story4.(cz).cz
@@ -152,7 +150,6 @@ TV.NR.SR.cz
 TV.Paprika.hu
 TV.Považie.cz
 TV.RAJ.cz
-TV.Ružinov.cz
 TV.SEN.cz
 TV2.Comedy.hu
 TV2.Kids.hu
