@@ -237,3 +237,6 @@ SkySp.Racing.HD.uk
 SkySp.Tennis.HD.uk
 Sky.Sports.NFL.uk
 SkySp+HD.uk
+Oneplay.Sport.1.cz
+Oneplay.Sport.2.cz
+Oneplay.Sport.3.cz
