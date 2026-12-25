@@ -41,6 +41,7 @@ jobs:
               "https://epgshare01.online/epgshare01/epg_ripper_SK1.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz",
+              "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
           ]
           # Channels that epgshare01 does not carry, taken from the Antik
           # webtv.sk API: xmltv id -> (webtv channel id, display name)
