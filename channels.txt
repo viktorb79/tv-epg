@@ -224,3 +224,16 @@ Nova.Sport.3.cz
 Nova.Sport.4.cz
 Nova.Sport.5.cz
 Nova.Sport.6.cz
+SkySpMainEvHD.uk
+SkySp.PL.HD.uk
+Sky.Sports.Football.HD.uk
+SkySp.F1.HD.uk
+SkySp.ActionHD.uk
+SkySpCricket.HD.uk
+SkySp.Golf.HD.uk
+SkySp.Mix.HD.uk
+SkySp.News.HD.uk
+SkySp.Racing.HD.uk
+SkySp.Tennis.HD.uk
+Sky.Sports.NFL.uk
+SkySp+HD.uk
