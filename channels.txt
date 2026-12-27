@@ -10,9 +10,8 @@ Animal.Planet.cz
 Arena.Sport.1.HD.sk
 Arena.Sport.2.HD.sk
 Aréna4.hu
-BBC.Earth.cz
+BBC.Earth.CZ.cz
 BBC.Earth.hu
-Ballcasterz.cz
 Barrandov.Kino.cz
 Barrandov.Krimi.cz
 Barrandov.cz
@@ -37,10 +36,8 @@ Disney.Channel.hu
 Disney.Junior.cz
 Duna.TV.hu
 Dvojka.HD.sk
-Epic.Drama.cz
+Epic.Drama.HD.sk
 Eurosport.1.cz
-Eurosport.2.HD.hu
-Eurosport.HD.hu
 Film+.cz
 Film+.hu
 Film.Café.hu
