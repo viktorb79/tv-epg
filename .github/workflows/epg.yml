@@ -43,12 +43,33 @@ jobs:
               "https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz",
               "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
           ]
-          # Channels that epgshare01 does not carry, taken from the Antik
-          # webtv.sk API: xmltv id -> (webtv channel id, display name)
+          # Channels taken from the Antik webtv.sk API instead of epgshare01:
+          # xmltv id -> (webtv channel id, display name).
+          # TV8, Markiza +1 and Up Network are not carried by epgshare01.
+          # The Czech channels below are in epgshare01 CZ1, but their CZ1
+          # schedules ended at 2026-12-27 00:xx (stale or zero programmes);
+          # webtv.sk carries current Czech schedules for them, so they are
+          # sourced from webtv.sk only and epgshare01 entries are skipped.
           WEBTV_CHANNELS = {
               "TV8.sk": ("tv_8", "TV8"),
               "MarkizaPlus1.sk": ("markiza_plus_jedna", "Markiza +1"),
               "UpNetwork.cz": ("up_network", "Up Network - Kanal 1"),
+              "HBO3.cz": ("hbo_3", "HBO3"),
+              "AXN.White.cz": ("axn_white", "AXN White"),
+              "Film+.cz": ("film_plus", "Film+"),
+              "Filmbox+.comedy.cz": ("filmbox_family", "Filmbox+ comedy"),
+              "Filmbox+.emotion.cz": ("filmbox_extra_hd", "Filmbox+ emotion"),
+              "Filmbox+.hits.cz": ("filmbox_premium", "Filmbox+ hits"),
+              "Filmbox+.love&crime.cz": ("filmbox_plus", "Filmbox+ love&crime"),
+              "Filmbox+.one.cz": ("filmbox", "Filmbox+ one"),
+              "Barrandov.Kino.cz": ("kino_barrandov", "Barrandov Kino"),
+              "Eurosport.1.cz": ("eurosport_1", "Eurosport 1"),
+              "Golf.Channel.cz": ("golf_channel", "Golf Channel"),
+              "ID.cz": ("investigation_discovery", "ID"),
+              "National.Geographic.HD.cz": (
+                  "national_geographic_channel_hd",
+                  "National Geographic HD",
+              ),
           }
           WEBTV_URL = "https://api.webtv.sk/epg/channel"
           WEBTV_FALLBACK_URL = "https://api.webtv.sk/channels"
@@ -114,13 +135,17 @@ jobs:
 
               for channel in source.findall("channel"):
                   channel_id = channel.get("id")
-                  if channel_id in allowed and channel_id not in seen_channels:
+                  if (
+                      channel_id in allowed
+                      and channel_id not in seen_channels
+                      and channel_id not in WEBTV_CHANNELS
+                  ):
                       seen_channels.add(channel_id)
                       root.append(channel)
 
               for programme in source.findall("programme"):
                   channel_id = programme.get("channel")
-                  if channel_id not in allowed:
+                  if channel_id not in allowed or channel_id in WEBTV_CHANNELS:
                       continue
                   start = programme.get("start")
                   stop = programme.get("stop")
